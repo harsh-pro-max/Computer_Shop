@@ -1,3 +1,96 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Custom cursor styles */
+.cursor {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #333;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease-out;
+}
+
+.cursor-hover {
+  width: 40px;
+  height: 40px;
+  border-width: 4px;
+}
+
+.cursor-dot {
+  width: 4px;
+  height: 4px;
+  background: #333;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: background 0.1s ease-out, width 0.1s ease-out, height 0.1s ease-out;
+}
+
+.cursor-dot-hover {
+  width: 12px;
+  height: 12px;
+  background: #e91e63;
+}
+
+/* Scroll reveal styles using GSAP ScrollTrigger */
+.section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.section.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bento grid layout */
+.bento-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.bento-grid-1x1 {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.bento-grid-2x1 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+}
+
+.bento-grid-1x2 {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.bento-grid-2x2 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.bento-grid-3x1 {
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr;
+}
+
+.bento-grid-1x3 {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    transition: none;
+  }
+  .cursor-dot {
+    transition: none;
+  }
+  .section {
+    transition: opacity 0.1s ease-out, transform 0.1s ease-out;
+  }
+}
